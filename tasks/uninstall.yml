@@ -69,6 +69,7 @@
               {{ librespeed_container_network }}
           register: librespeed_network_deletion_result
           changed_when: librespeed_container_network in librespeed_network_deletion_result.stdout
+          failed_when: librespeed_network_deletion_result.rc != 0 and 'not found' not in librespeed_network_deletion_result.stderr
 
 - name: Check existence of LibreSpeed local database path
   ansible.builtin.stat:
