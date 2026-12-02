@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -55,6 +55,10 @@ The web interface is static and works as soon as the container starts, whether o
 - **the running image is the version `defaults/main.yml` pins**, and the container runs with the capabilities and the tmpfs which the systemd unit specifies
 - **LibreSpeed actually serves tests** — data is downloaded from and uploaded to the endpoints which the web interface uses, and the client's IP address is looked up
 - **results are saved** — a result is submitted after the role has run twice (so it fails if the role takes the database's directory away from the running container), then it is found in the database on the host, and on the stats page. The page is expected to refuse a wrong password
+
+### `default-stale-container`
+
+Tests that LibreSpeed is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
