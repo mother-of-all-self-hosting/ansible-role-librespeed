@@ -98,6 +98,9 @@
     mode: "0644"
   register: librespeed_systemd_service_result
 
+- name: Determine whether LibreSpeed container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether LibreSpeed needs a restart
   ansible.builtin.set_fact:
     librespeed_restart_necessary: >-
@@ -109,4 +112,5 @@
         or librespeed_network_creation_result_ansible_module.changed | default(false)
         or librespeed_network_creation_result_command.changed | default(false)
         or librespeed_systemd_service_result.changed | default(false)
+        or librespeed_container_stale | bool
       }}
