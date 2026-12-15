@@ -16,6 +16,13 @@
     - {"name": "librespeed_environment_variables_gdpr_email", when: "{{ librespeed_environment_variables_mode != 'backend' and librespeed_environment_variables_telemetry }}"}
     - {"name": "librespeed_environment_variables_obfuscation_salt", when: "{{ librespeed_environment_variables_mode != 'backend' and librespeed_environment_variables_telemetry and librespeed_environment_variables_enable_id_obfuscation }}"}
 
+- name: Fail if LibreSpeed architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ librespeed_architecture }}`) which is not currently supported.
+      This LibreSpeed role also does not support self-building yet, so it's not possible to make use of it.
+  when: "librespeed_architecture not in ['amd64', 'arm32', 'arm64']"
+
 - name: Fail if librespeed_environment_variables_mode is not valid
   ansible.builtin.fail:
     msg: >-

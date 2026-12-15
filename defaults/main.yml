@@ -20,6 +20,8 @@ librespeed_database_path: "{{ librespeed_base_path }}/database"
 # renovate: datasource=docker depName=ghcr.io/librespeed/speedtest versioning=semver
 librespeed_version: 6.3.2
 
+librespeed_architecture: amd64
+
 librespeed_uid: ""
 librespeed_gid: ""
 
